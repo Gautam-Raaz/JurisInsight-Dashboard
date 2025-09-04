@@ -1,0 +1,482 @@
+/* Sets the base font for the entire page */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- STYLES FOR ACTS PAGE CATEGORIES --- */
+.acts-container {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.act-category .category-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+    grid-auto-rows: 1fr;
+}
+
+.category-card {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    transition: all 0.2s ease-in-out;
+    text-decoration: none;
+    color: #1f2937;
+}
+
+.category-card:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+}
+
+.category-card-icon {
+    font-size: 1.25rem;
+    color: #6b7280;
+    margin-right: 1rem;
+}
+
+.category-card-title {
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+/* --- STYLES FOR ACTS YEARS PAGE --- */
+.year-grid {
+    display: grid;
+    /* Creates a responsive grid with 4 columns on small screens, up to 8 on large */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .year-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+@media (min-width: 1024px) {
+    .year-grid {
+        grid-template-columns: repeat(8, 1fr);
+    }
+}
+
+.year-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1 / 1; /* Makes the card a perfect square */
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #374151;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.year-card:hover {
+    background-color: #3b82f6;
+    color: #ffffff;
+    border-color: #3b82f6;
+    transform: scale(1.05);
+}
+
+
+/* --- STYLES FOR HOMEPAGE CARDS --- */
+
+.card-grid-container {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1.5rem;
+    padding: 2rem 0;
+}
+
+@media (min-width: 640px) {
+    .card-grid-container { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+    .card-grid-container { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+}
+
+.custom-card {
+    aspect-ratio: 1 / 1;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    border: 1px solid #f3f4f6;
+}
+
+.custom-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.custom-card-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.custom-card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.custom-card-description {
+    font-size: 0.9rem;
+    color: #6b7280;
+    line-height: 1.5;
+}
+
+/* Color variations for homepage icons */
+.icon-bg-red { background-color: rgba(239, 68, 68, 0.1); }
+.icon-text-red { color: #dc2626; }
+.icon-bg-blue { background-color: rgba(59, 130, 246, 0.1); }
+.icon-text-blue { color: #25e3eb; }
+.icon-bg-sky { background-color: rgba(14, 165, 233, 0.1); }
+.icon-text-sky { color: #0284c7; }
+.icon-bg-green { background-color: rgba(34, 197, 94, 0.1); }
+.icon-text-green { color: #16a34a; }
+.icon-bg-teal { background-color: rgba(20, 184, 166, 0.1); }
+.icon-text-teal { color: #0d9488; }
+.icon-bg-indigo { background-color: rgba(99, 102, 241, 0.1); }
+.icon-text-indigo { color: #4f46e5; }
+.icon-bg-yellow { background-color: rgba(234, 179, 8, 0.1); }
+.icon-text-yellow { color: #ca8a04; }
+.icon-bg-purple { background-color: rgba(168, 85, 247, 0.1); }
+.icon-text-purple { color: #9333ea; }
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 50;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+
+/* --- STYLES FOR ACT DETAIL PAGE --- */
+.act-content {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #374151; /* gray-700 */
+}
+
+.coverpage {
+    background-color: #f9fafb; /* gray-50 */
+    border: 1px solid #e5e7eb; /* gray-200 */
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.coverpage h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 0.5rem;
+}
+
+.coverpage h2 {
+    font-size: 1.1rem;
+    color: #4b5563; /* gray-600 */
+    margin-bottom: 1rem;
+}
+
+.notice-list {
+    list-style: disc;
+    padding-left: 1.5rem;
+    text-align: left;
+    margin-top: 1rem;
+}
+
+.notice-list li {
+    font-size: 0.875rem;
+    color: #6b7280; /* gray-500 */
+    margin-bottom: 0.25rem;
+}
+
+/* Sections */
+.akn-section {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background-color: #ffffff;
+    border-left: 4px solid #2563eb; /* blue-600 */
+    border-radius: 0.375rem;
+}
+
+.akn-section h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1e3a8a; /* blue-900 */
+    margin-bottom: 0.5rem;
+}
+
+.akn-num {
+    font-weight: 600;
+    color: #111827;
+    margin-right: 0.5rem;
+}
+
+.akn-ref, .act-content a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.akn-ref:hover, .act-content a:hover {
+    text-decoration: underline;
+}
+
+/* --- STYLES FOR ACTS LIST PAGE --- */
+.act-grid {
+    display: grid;
+    /* Creates a 1-column grid on small screens, and 3 on larger screens */
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1.5rem; /* Space between cards */
+}
+
+/* Medium screens (tablets) */
+@media (min-width: 768px) {
+    .act-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Large screens (desktops) */
+@media (min-width: 1024px) {
+    .act-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+.act-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertically center content */
+    align-items: center; /* Horizontally center content */
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    padding: 1.5rem;
+    text-align: center; /* Center the text */
+    color: #374151;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+    border-top: 4px solid #e5e7eb;
+}
+
+.act-card:hover {
+    border-color: #d1d5db;
+    border-top-color: #3b82f6;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.07);
+}
+
+/* Style for the new icon */
+.act-card-icon {
+    font-size: 2rem; /* Make the icon larger */
+    color: #3b82f6; /* Blue icon color */
+    margin-bottom: 1rem; /* Space between icon and title */
+}
+
+.act-card .text-lg {
+    color: #1f2937;
+}
+
+/* --- NEW --- Style for highlighting a linked section --- */
+.highlight-section {
+    background-color: #fef9c3; /* A light, non-intrusive yellow */
+    border-left: 4px solid #f59e0b; /* An amber color for the border */
+    border-radius: 4px;
+    padding: 0.5rem;
+    margin: -0.5rem; /* Offset the padding to keep layout consistent */
+    transition: background-color 2s ease-in-out; /* Smooth fade out */
+}
+
+/* --- NER HIGHLIGHTS (OpenNyAI) --- */
+.ner { padding: 0 .18em; border-radius: .25rem; box-decoration-break: clone; }
+.ner-COURT { background: rgba(0, 150, 255, .22); }
+.ner-PETITIONER, .ner-RESPONDENT, .ner-JUDGE, .ner-WITNESS, .ner-OTHER_PERSON { background: rgba(255, 200, 0, .25); }
+.ner-STATUTE { background: rgba(160, 110, 255, .22); }
+.ner-PROVISION { background: rgba(255, 100, 150, .22); }
+.ner-PRECEDENT, .ner-CASE_NUMBER { background: rgba(0, 200, 150, .22); }
+.ner-ORG { background: rgba(255, 150, 0, .22); }
+.ner-GPE, .ner-DATE { background: rgba(0, 180, 120, .22); }
+.ner:hover::after { content: attr(data-entity); margin-left: .3em; font-size: .75em; opacity: .65; }
+
+
+/* === AKN STRUCTURED HIERARCHICAL LAYOUT (SEPARATE BLOCKS PER LEVEL) === */
+
+/* Main containers use vertical stacking */
+.akn-section,
+.akn-subsection,
+.akn-paragraph,
+.akn-subparagraph,
+.akn-subsubparagraph {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* Force number and content to be block-aligned (new line) */
+.akn-num {
+  display: inline-block;
+  font-weight: 600;
+  color: #1e3a8a;
+  margin-right: 0.5rem;
+  white-space: nowrap;
+}
+
+/* Wrap the content as a block */
+.akn-content {
+  display: inline;
+}
+
+/* Ensure the text is inline with content, but separated from number */
+.akn-content .akn-p {
+  display: inline;
+}
+
+/* INDENTATION LOGIC — Progressive indent for each level */
+.akn-subsection {
+  padding-left: 1.5rem;
+}
+.akn-paragraph {
+  padding-left: 3rem;
+}
+.akn-subparagraph {
+  padding-left: 4.5rem;
+}
+.akn-subsubparagraph {
+  padding-left: 6rem;
+}
+/* === STYLING FOR akn-blockList AND akn-item === */
+
+.akn-blockList {
+  display: block;
+  margin-top: 0.75rem;
+  margin-left: 2rem;
+}
+
+.akn-blockList > .akn-listIntroduction {
+  display: block;
+  margin-bottom: 0.5rem;
+  
+  color: #374151;
+}
+
+.akn-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Numbering inside akn-item (e.g., (a), (b)) */
+.akn-item > .akn-num {
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+/* Paragraph text in akn-item */
+.akn-item > .akn-p {
+  flex-grow: 1;
+  display: inline;
+  color: #374151;
+}
+
+
+/* === BIG, CENTERED, BLUE H2 STYLING === */
+h2,
+h2.docsource_main,
+h2.akn-heading {
+  text-align: center;
+  font-size: 2.25rem;        /* Bigger size: ~36px */
+  font-weight: 800;
+  color: #2563eb;            /* Blue-600 (adjust if needed) */
+  margin-top: 2.5rem;
+  margin-bottom: 2rem;
+  line-height: 1.3;
+  border-bottom: 2px solid #bfdbfe;  /* Lighter blue underline */
+  padding-bottom: 0.5rem;
+}
+
+/* === TABLE STYLING FOR akn-table === */
+.akn-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db; /* gray-300 */
+  font-size: 1rem;
+  text-align: left;
+}
+
+/* Header row (th cells) */
+.akn-th {
+  background-color: #f3f4f6; /* gray-100 */
+  color: #1f2937; /* gray-800 */
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  vertical-align: middle;
+}
+
+/* Data row (td cells) */
+.akn-td {
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  color: #374151; /* gray-700 */
+  vertical-align: top;
+}
+
+/* Table rows */
+.akn-tr:nth-child(even) {
+  background-color: #f9fafb; /* gray-50 */
+}

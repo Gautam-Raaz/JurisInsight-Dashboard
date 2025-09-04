@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Acts for {{ year }} - Legal Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 md:px-6 py-10">
+    <div class="mb-8 text-sm text-gray-500">
+        <a href="{{ url_for('acts.show_categories') }}" class="hover:underline">Categories</a> &gt;
+        <a href="{{ url_for('acts.show_years', category_name=category_name) }}" class="hover:underline">{{ category_name }}</a> &gt;
+        <span class="font-semibold">{{ year }}</span>
+    </div>
+
+    <h1 class="text-3xl font-bold text-gray-900 mb-8">Acts from {{ year }}</h1>
+
+    <div class="act-grid">
+        {% for act in acts %}
+        <a href="{{ url_for('acts.view_act', doc_id=act.doc_id) }}" class="act-card">
+            <i class="fas fa-scroll act-card-icon"></i>
+            <h2 class="text-lg font-semibold">{{ act.full_title }}</h2>
+        </a>
+        {% else %}
+        <div class="col-span-full text-center bg-white p-10 rounded-lg shadow-md">
+            <h2 class="text-xl font-semibold text-gray-700">No Acts Found</h2>
+            <p class="text-gray-500 mt-2">No acts were found for this year and category.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
